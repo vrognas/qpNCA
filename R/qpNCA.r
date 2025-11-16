@@ -54,7 +54,7 @@ globalVariables('Errors_Warnings')
 #' @export
 #' @importFrom utils read.csv
 #' @importFrom knitr kable
-#' @importFrom dplyr group_by_at ungroup left_join
+#' @importFrom dplyr group_by ungroup left_join
 #' @examples
 #' \donttest{
 #' library(magrittr)
@@ -565,7 +565,7 @@ check.input <- function(
 
   if (stop_by != 1) {
     tst = x %>%
-      group_by_at(vars(by)) %>%
+      group_by(across(all_of(by))) %>%
       mutate(srtd = all(diff(ntad) > 0)) %>%
       filter(srtd == FALSE) %>%
       distinct(.[by]) %>%

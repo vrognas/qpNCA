@@ -7,7 +7,7 @@
 #' @param nomtimevar column in x containing the nominal time after dose
 #' @return dataset with applied corrections (rule number and rule text) listed by by-variable(s) and nominal time
 #' @export
-#' @importFrom dplyr bind_rows one_of arrange_at
+#' @importFrom dplyr bind_rows one_of arrange
 #' @examples
 #' \donttest{
 #' library(magrittr)
@@ -30,7 +30,7 @@ tab.corr <- function(x, by = NULL, nomtimevar = "time") {
   result=bind_rows(loqrules,create,trules,crules) %>%
          filter(rule.nr!="") %>%
          select(one_of(by,nomtimevar),applies.to,rule.nr,rule.txt) %>%
-         arrange_at(c(by,nomtimevar))
+         arrange(across(all_of(c(by,nomtimevar))))
 
   return(result)
 }

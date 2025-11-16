@@ -31,7 +31,7 @@ calc.ctmax <- function(
   depvar = "dv"
 ) {
   if (is.null(by)) by <- as.character(groups(x))
-  x <- group_by_at(x, vars(by))
+  x <- group_by(x, across(all_of(by)))
   x <- do(
     .data = x,
     .calc.ctmax(

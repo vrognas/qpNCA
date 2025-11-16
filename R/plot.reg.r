@@ -31,7 +31,7 @@
 #' @return (invisible) plotdir.  If the attribute 'plotdir' is empty, plots will be generated in standard output, otherwise plots will be saved as
 #' PNG file in the designated directory.
 #' @export
-#' @importFrom dplyr left_join group_by_at first ungroup
+#' @importFrom dplyr left_join group_by first ungroup
 #' @examples
 #' \donttest{
 #' library(magrittr)
@@ -99,7 +99,7 @@ plot_reg <- function(
         " "
       )
     ) %>%
-    group_by_at(by) %>%
+    group_by(across(all_of(by))) %>%
     mutate(
       max_conc = 10**(ceiling(log10(
         max(depvar, na.rm = T)
@@ -116,7 +116,7 @@ plot_reg <- function(
     ungroup()
 
   plots = plot %>%
-    group_by_at(by) %>%
+    group_by(across(all_of(by))) %>%
     do(
       plots = ggplot(data = .) +
 
