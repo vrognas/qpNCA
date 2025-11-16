@@ -60,7 +60,7 @@ est.thalf <- function(
   if (!missing(includeCmax)) supplied <- c(supplied, 'includeCmax')
   if (!missing(startth)) supplied <- c(supplied, 'startth')
   if (!missing(endth)) supplied <- c(supplied, 'endth')
-  x <- group_by_at(x, vars(by))
+  x <- group_by(x, across(all_of(by)))
   x <- do(
     .data = x,
     .est.thalf(

@@ -42,7 +42,7 @@ correct.loq <- function(
   if (is.null(by)) by <- as.character(groups(x))
   supplied <- character(0)
   if (!missing(loqrule)) supplied <- 'loqrule'
-  x <- group_by_at(x, vars(by))
+  x <- group_by(x, across(all_of(by)))
   x <- do(
     .data = x,
     .correct.loq(

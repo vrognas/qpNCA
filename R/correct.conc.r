@@ -84,7 +84,7 @@ correct.conc <- function(
   if (!missing(ss)) supplied <- c(supplied, 'ss')
   if (!'conc.tau' %in% names(x))
     stop('conc.tau not found; probably you need to run correct.time()')
-  x <- group_by_at(x, vars(by))
+  x <- group_by(x, across(all_of(by)))
   x <- do(
     .data = x,
     .correct.conc(

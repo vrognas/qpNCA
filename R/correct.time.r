@@ -95,7 +95,7 @@ correct.time <- function(
   if (!missing(reg)) supplied <- c(supplied, 'reg')
   if (!missing(method)) supplied <- c(supplied, 'method')
 
-  x <- group_by_at(x, vars(by))
+  x <- group_by(x, across(all_of(by)))
   x <- do(
     .data = x,
     .correct.time(

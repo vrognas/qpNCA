@@ -75,7 +75,7 @@ calc.par <- function(
   if (!missing(teval)) supplied <- c(supplied, 'teval')
   if (!missing(route)) supplied <- c(supplied, 'route')
   if (!missing(method)) supplied <- c(supplied, 'method')
-  x <- group_by_at(x, vars(by))
+  x <- group_by(x, across(all_of(by)))
   x <- do(
     .data = x,
     .calc.par(
